@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NittoNova - Al Bazar Bondhu</title>
+<meta name="description" content="Helping small neighborhood shops get discovered and cut food waste. SDG 12.3 prototype.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B3D3A;--mango:#FFB703;--paper:#F6F5EF;--card:#fff;--red:#C8362B;--mute:#5C6B69;--line:#DAD9D0}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+h1,h2,h3,.brand{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
+.bar{max-width:880px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.15rem}.brand span{color:var(--mango)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#cfe3e0;font:inherit;font-weight:500;padding:8px 12px;border-radius:8px;cursor:pointer}
+nav button:hover{color:#fff}
+nav button.on{background:var(--mango);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+main{max-width:880px;margin:auto;padding:24px 16px 64px}
+.view{display:none}.view.on{display:block}
+.hero{padding:28px 0 8px}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;font-weight:800;max-width:14ch}
+.hero p{margin:16px 0 22px;max-width:52ch;color:var(--mute);font-size:1.1rem}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:var(--mango);color:var(--ink)}
+.btn:disabled{background:#9db3b0;color:#fff;cursor:default}
+.counter{display:flex;gap:12px;margin:26px 0;flex-wrap:wrap}
+.counter div{flex:1;min-width:140px;border-left:4px solid var(--mango);padding:4px 12px}
+.counter b{display:block;font-family:'Bricolage Grotesque';font-size:1.8rem}
+.steps{display:grid;gap:14px;margin-top:10px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.step h3{font-size:1.05rem}.step p{color:var(--mute)}
+h2{font-size:1.5rem;margin-bottom:4px}.sub{color:var(--mute);margin-bottom:16px}
+input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:14px}
+.list{display:grid;gap:12px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.row h3{font-size:1.05rem}.meta{color:var(--mute);font-size:.92rem}
+.tag{font-size:.8rem;background:#E3EFEC;border-radius:6px;padding:2px 8px;display:inline-block;margin-top:4px}
+.price s{color:var(--mute)}.price b{font-size:1.25rem;margin-left:6px}
+.soon{color:var(--red);font-weight:600;font-size:.9rem}
+.alert{background:#FFF1CC;border:1px solid var(--mango);border-radius:10px;padding:14px 16px;margin-bottom:18px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.bars{display:grid;gap:10px;margin-bottom:22px}
+.bar2{display:grid;grid-template-columns:130px 1fr 60px;gap:10px;align-items:center;font-size:.95rem}
+.track{background:#E4E3DA;border-radius:6px;height:14px;overflow:hidden}
+.fill{height:100%;background:var(--ink)}.fill.slow{background:var(--red)}
+.note{margin-top:28px;font-size:.85rem;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:520px){.bar2{grid-template-columns:96px 1fr 44px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">Nitto<span>Nova</span> - Al Bazar Bondhu</div>
+  <nav id="nav">
+    <button data-v="home" class="on">Home</button>
+    <button data-v="shops">Nearby shops</button>
+    <button data-v="deals">Deals</button>
+    <button data-v="dash">Shopkeeper</button>
+  </nav>
+</div></header>
+
+<main>
+<section class="view on" id="home">
+  <div class="hero">
+    <h1>Your local shop, found. Good food, saved.</h1>
+    <p>NittoNova helps small shops in crowded streets and malls get discovered by people nearby, and sells food that is close to expiry at a discount instead of throwing it away.</p>
+    <button class="btn alt" data-go="deals">See today's deals</button>
+    <button class="btn" data-go="shops">Find shops near me</button>
+  </div>
+  <div class="counter">
+    <div><b id="saved">0</b>kg of food saved in this demo</div>
+    <div><b id="claimed">0</b>deals reserved</div>
+  </div>
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><h3>Shops list themselves</h3><p>A shopkeeper adds the shop, a photo and a few items in about two minutes. No marketing skills needed.</p></div>
+    <div class="step"><h3>Customers find the closest shop</h3><p>Search for rice, bread or oil and see which nearby shop has it, and at what price.</p></div>
+    <div class="step"><h3>Near-expiry food gets sold</h3><p>Items close to their date are offered at a discount, so shops lose less and food is eaten (UN SDG 12.3).</p></div>
+  </div>
+  <p class="note">Prototype with sample data. Team AM26-0673. Built for the hackathon, Track: Daily Goods (FMCG) and Retail.</p>
+</section>
+
+<section class="view" id="shops">
+  <h2>Nearby shops</h2>
+  <p class="sub">Sample shops, sorted by distance.</p>
+  <input id="q" placeholder="Search a shop or item, e.g. rice, bread" aria-label="Search shops">
+  <div class="list" id="shopList"></div>
+</section>
+
+<section class="view" id="deals">
+  <h2>Near-expiry deals</h2>
+  <p class="sub">Reserve now, collect from the shop today.</p>
+  <div class="list" id="dealList"></div>
+</section>
+
+<section class="view" id="dash">
+  <h2>Shopkeeper dashboard</h2>
+  <p class="sub">Rahim General Store, Mohammadpur. Last 7 days.</p>
+  <div class="alert" id="alertBox">
+    <div><b>Bread: 20 packs left, expiring in 2 days.</b><br><span class="meta">Don't reorder. Offer a discount to nearby customers.</span></div>
+    <button class="btn" id="mkDeal">Create near-expiry deal</button>
+  </div>
+  <h3 style="margin-bottom:10px">What sells</h3>
+  <div class="bars" id="bars"></div>
+  <p class="meta">Red bars are slow movers. Stock less of these next time.</p>
+</section>
+</main>
+
+<script>
+const shops=[
+ {n:"Rahim General Store",a:"Mohammadpur",d:120,items:["rice","oil","bread","biscuits"]},
+ {n:"Sumi Mini Mart",a:"Inside Town Hall Market",d:260,items:["milk","noodles","soap"]},
+ {n:"Karim Bakery and Grocery",a:"Shyamoli",d:410,items:["bread","cake","eggs"]},
+ {n:"Nasima Daily Needs",a:"Adabor",d:650,items:["rice","lentils","oil"]},
+ {n:"Green Bazar Stall 14",a:"Inside Mall, 2nd floor",d:820,items:["snacks","juice","biscuits"]}
+];
+let deals=[
+ {id:1,s:"Karim Bakery and Grocery",i:"Sandwich bread",o:60,p:30,e:"Expires tomorrow",d:410,kg:0.4},
+ {id:2,s:"Sumi Mini Mart",i:"Yogurt cups (6)",o:180,p:100,e:"Expires in 2 days",d:260,kg:1.2},
+ {id:3,s:"Green Bazar Stall 14",i:"Cream biscuits (box)",o:120,p:70,e:"Expires in 5 days",d:820,kg:0.8}
+];
+let saved=0,claimed=0;
+const $=s=>document.querySelector(s);
+function show(v){
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ scrollTo(0,0);
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+
+function renderShops(){
+ const t=$('#q').value.trim().toLowerCase();
+ const r=shops.filter(s=>!t||s.n.toLowerCase().includes(t)||s.items.some(i=>i.includes(t)));
+ $('#shopList').innerHTML=r.length?r.map(s=>`<div class="row"><div><h3>${s.n}</h3><div class="meta">${s.a}</div><span class="tag">${s.items.join(", ")}</span></div><div class="meta"><b>${s.d} m</b> away</div></div>`).join(""):'<p class="meta">No shop found. Try "rice" or "bread".</p>';
+}
+$('#q').oninput=renderShops;
+
+function renderDeals(){
+ $('#dealList').innerHTML=deals.map(x=>`<div class="row"><div><h3>${x.i}</h3><div class="meta">${x.s}, ${x.d} m away</div><div class="soon">${x.e}</div></div><div class="price"><s>৳${x.o}</s><b>৳${x.p}</b><br><button class="btn" data-id="${x.id}" ${x.done?'disabled':''}>${x.done?'Reserved':'Reserve'}</button></div></div>`).join("");
+ document.querySelectorAll('#dealList .btn').forEach(b=>b.onclick=()=>{
+  const x=deals.find(d=>d.id==b.dataset.id);x.done=true;claimed++;saved+=x.kg;
+  $('#claimed').textContent=claimed;$('#saved').textContent=saved.toFixed(1);renderDeals();
+ });
+}
+
+const stock=[["Rice (miniket)",48,0],["Soybean oil",31,0],["Noodles",22,0],["Biscuits",12,1],["Bread",5,1]];
+$('#bars').innerHTML=stock.map(s=>`<div class="bar2"><span>${s[0]}</span><div class="track"><div class="fill ${s[2]?'slow':''}" style="width:${s[1]*2}%"></div></div><span>${s[1]} sold</span></div>`).join("");
+$('#mkDeal').onclick=()=>{
+ deals.unshift({id:Date.now(),s:"Rahim General Store",i:"Bread (pack)",o:50,p:25,e:"Expires in 2 days",d:120,kg:0.5});
+ $('#alertBox').innerHTML='<div><b>Deal created.</b> Bread is now live on the Deals page for nearby customers.</div><button class="btn alt" id="goDeals">View deals</button>';
+ $('#goDeals').onclick=()=>show('deals');renderDeals();
+};
+renderShops();renderDeals();
+</script>
+</body>
+</html>
